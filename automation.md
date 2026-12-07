@@ -36,7 +36,7 @@ A continuación, los proyectos y arquitecturas de integración desarrollados:
 ---
 
 #### 2. 🛡️ [SP Version Guard — M365 SharePoint Storage & Version Optimizer](https://github.com/miguelnavarrosc/sp-version-guard)
-* **Rol Asumido:** **Practicante de Tecnología** — Diagnóstico de cuota crítica en Microsoft 365, arquitectura hexagonal y desarrollo *end-to-end* de la plataforma en producción.
+* **Rol Asumido:** **Analista de Sistemas y Automatización Cloud** *(Practicante de Tecnología)* — Auditoría de infraestructura M365, diagnóstico de causa raíz y desarrollo *end-to-end* de la solución automatizada en producción.
 * **El Problema:** El tenant corporativo de Microsoft 365 alcanzó el **100% de cuota (`1.57 TB / 1.57 TB`)**, generando una alerta inminente de paso a **solo lectura**. Se identificó que un solo sitio concentraba **1,737.54 GB** debido a versiones históricas acumuladas, mientras que SharePoint nativo solo permitía un mínimo de 100 versiones con eliminación diferida a 30 días.
 * **La Solución & Impacto:** Plataforma web full-stack con **Simulador Dry-Run** (calcula GB liberables antes de borrar), **Modo Producción Real** con doble confirmación, **Delta Sync + SSE** en tiempo real y **Scheduler automático por sitio** con logs auditables. Logró recuperar **340+ GB inmediatos** (`1.57 TB ➔ 1.23 TB` global y `1,737.54 GB ➔ 1,128.03 GB` en el sitio crítico) con **cero pérdida de archivos activos**.
 * **Aspectos Técnicos:**
