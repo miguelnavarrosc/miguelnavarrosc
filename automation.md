@@ -35,14 +35,16 @@ A continuación, los proyectos y arquitecturas de integración desarrollados:
 
 ---
 
-#### 2. ☁️ M365 SharePoint Storage Optimizer & Version Lifecycle Cleaner
-* **El Problema:** Acumulación desmedida de versiones históricas en bibliotecas de SharePoint Online, provocando sobrecostos por consumo de almacenamiento adicional en Microsoft 365.
-* **La Solución:** Script de automatización que audita dinámicamente las bibliotecas de documentos en **SharePoint M365**, evalúa las políticas de retención y ejecuta la purga controlada de versiones obsoletas a través de llamadas autenticadas a **Microsoft Graph API**.
+#### 2. 🛡️ [SP Version Guard — M365 SharePoint Storage & Version Optimizer](https://github.com/miguelnavarrosc/sp-version-guard)
+* **Rol Asumido:** **Practicante de Tecnología** — Diagnóstico de cuota crítica en Microsoft 365, arquitectura hexagonal y desarrollo *end-to-end* de la plataforma en producción.
+* **El Problema:** El tenant corporativo de Microsoft 365 alcanzó el **100% de cuota (`1.57 TB / 1.57 TB`)**, generando una alerta inminente de paso a **solo lectura**. Se identificó que un solo sitio concentraba **1,737.54 GB** debido a versiones históricas acumuladas, mientras que SharePoint nativo solo permitía un mínimo de 100 versiones con eliminación diferida a 30 días.
+* **La Solución & Impacto:** Plataforma web full-stack con **Simulador Dry-Run** (calcula GB liberables antes de borrar), **Modo Producción Real** con doble confirmación, **Delta Sync + SSE** en tiempo real y **Scheduler automático por sitio** con logs auditables. Logró recuperar **340+ GB inmediatos** (`1.57 TB ➔ 1.23 TB` global y `1,737.54 GB ➔ 1,128.03 GB` en el sitio crítico) con **cero pérdida de archivos activos**.
 * **Aspectos Técnicos:**
-  * Autenticación basada en aplicación (Azure AD / Microsoft Entra ID App Registration).
-  * Paginación eficiente para millones de registros de metadatos de archivos.
-  * Logging de auditoría detallado para garantizar conformidad y control de cambios.
-* **Stack:** `Python`, `Microsoft Graph API`, `SharePoint REST API`, `Azure AD / Entra ID`, `OAuth2`.
+  * Arquitectura Hexagonal / Modular en Python con adaptadores intercambiables (Simulación vs. Producción) y manejo de *throttling* (`HTTP 429` / `Retry-After`) en Graph API.
+  * Seguridad empresarial: cifrado en reposo **Fernet (`AES-128-CBC + HMAC-SHA256`)** para credenciales M365, primer arranque atómico (`/setup`) y **RBAC** (`superadmin`, `admin`, `operator`).
+  * Persistencia concurrente en **SQLite (WAL)**, servidor **Waitress**, y actualizaciones en vivo mediante **Server-Sent Events (SSE)**.
+* **Stack:** `Python`, `Flask`, `Waitress`, `SQLite (WAL)`, `Microsoft Graph API`, `MSAL / OAuth2`, `Azure / Microsoft Entra ID`, `Fernet (AES-128)`, `Server-Sent Events (SSE)`, `JavaScript`, `HTML5`, `CSS3`.
+* 👉 **[Ver Repositorio, Arquitectura y Guía de Despliegue →](https://github.com/miguelnavarrosc/sp-version-guard)**
 
 ---
 
@@ -69,9 +71,9 @@ A continuación, los proyectos y arquitecturas de integración desarrollados:
 | :--- | :--- |
 | **Integraciones Enterprise** | Microsoft Graph API (M365, SharePoint), Oracle Eloqua, Oracle CX Sales, Meta Graph API, Canvas LMS |
 | **Lenguajes & Automatización** | Python (Requests, HTTPX, Aiohttp, Selenium, Playwright, BeautifulSoup) |
-| **Persistencia & Datos** | MySQL, PostgreSQL, Relational Data Modeling, SQL Query Optimization, JSON/CSV ETL |
-| **Seguridad & Protocolos** | OAuth 2.0, Microsoft Entra ID (Azure AD), Bearer Tokens, Webhooks, RESTful APIs |
-| **Despliegue & Orquestación** | Docker, Cron, Windows Task Scheduler, Linux Daemons, GitHub Actions |
+| **Persistencia & Datos** | MySQL, PostgreSQL, SQLite (WAL), Relational Data Modeling, SQL Query Optimization, JSON/CSV ETL |
+| **Seguridad & Protocolos** | OAuth 2.0, MSAL, Microsoft Entra ID (Azure AD), Fernet (AES-128), Bearer Tokens, Webhooks, RESTful APIs |
+| **Despliegue & Orquestación** | Waitress, Docker, Cron, Windows Task Scheduler, Linux Daemons, GitHub Actions |
 
 ---
 
@@ -80,7 +82,7 @@ A continuación, los proyectos y arquitecturas de integración desarrollados:
 | Proyecto | Plataformas Conectadas | Tipo de Solución | Repositorio / Estado |
 | :--- | :--- | :--- | :--- |
 | **Lead Tracking Pipeline** | Meta Ads ➔ Oracle Eloqua ➔ Oracle CX Sales | RPA + API Integration | *Showcase / Implementado* |
-| **SharePoint Cleaner** | Microsoft 365, SharePoint Online | Cloud Governance & Graph API | *Showcase / Implementado* |
+| **[SP Version Guard](https://github.com/miguelnavarrosc/sp-version-guard)** | Microsoft 365, SharePoint Online | Cloud Governance, Full Stack & Graph API | [Publicado en GitHub](https://github.com/miguelnavarrosc/sp-version-guard) |
 | **Canvas LMS Monitor** | Canvas LMS ➔ Base de Datos MySQL | Event Monitoring & Notifications | *Showcase / Implementado* |
 
 ---
