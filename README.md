@@ -50,6 +50,16 @@ I am a **Software Engineer** specializing in **Automation & Systems Integration*
 
 ---
 
+### 🏆 Featured Production Impact Project
+
+#### 🛡️ [SP Version Guard — M365 SharePoint Storage & Version Optimizer](https://github.com/miguelnavarrosc/sp-version-guard)
+* **Business Crisis:** A corporate Microsoft 365 SharePoint tenant hit **100% quota (`1.57 TB / 1.57 TB`)**, triggering an imminent **read-only lockout** across the organization. Native SharePoint policies only allowed a 100-version minimum with a 30-day delay, and manual cleanup was unfeasible.
+* **Root Cause & Engineering:** Audited tenant storage via Microsoft Graph API, pinpointing hidden historical file versions in the heaviest site (`1,737.54 GB`) as the primary driver. Built a full-stack **Python / Flask / SQLite** platform with **Hexagonal Architecture**, **Delta Sync + SSE** real-time monitoring, **Dry-Run Simulation**, **Automated Per-Site Scheduling**, **RBAC**, and **Fernet (AES-128) encrypted M365 credentials**.
+* **Measurable Result:** Reclaimed **340+ GB immediately** (dropping tenant usage from **1.57 TB → 1.23 TB** and the heaviest site from **1,737.54 GB → 1,128.03 GB**) — preventing the read-only outage with **zero active file loss** and zero manual area effort.
+* 👉 **[Explore Code, Architecture & Replication Guide →](https://github.com/miguelnavarrosc/sp-version-guard)**
+
+---
+
 ### 🛠️ Tech Stack & Tooling
 
 <div align="center">
